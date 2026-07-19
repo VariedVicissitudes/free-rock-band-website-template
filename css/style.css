@@ -33,16 +33,37 @@ body {
 }
 
 .shareBtn {
-  position: absolute;
-  top: 5%;
-  left: 5%;
+  position: fixed;
+  top: 12px;
+  left: 12px;
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(50vw, calc(100% - 110px));
+  z-index: 4;
 }
 
 .elementBtn {
   padding: 0 5px;
   cursor: pointer;
   transition: all ease-in-out 250ms;
+}
+.socialLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 8px 14px;
+  border: 1px solid rgba(244, 89, 30, 0.7);
+  border-radius: 999px;
+  background-color: rgba(26, 27, 29, 0.78);
+  color: #FEFEFE;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03rem;
+}
+.socialLink:hover {
+  background-color: #F4591E;
+  color: #1A1B1D;
 }
 .elementBtn img {
   position: relative;
@@ -213,7 +234,7 @@ section {
   min-height: 100vh;
   max-height: 100vh;
   color: #9fa0ac;
-  background: url("../img/bcc-free-template-rock-hard.jpg");
+  background: url("../img/TheBoys.PNG");
   background-size: cover;
   background-position: center;
   background-color: transparent;
@@ -724,7 +745,16 @@ button[name=backSite] {
   }
 
   .shareBtn {
-    display: none;
+    top: 12px;
+    left: 12px;
+    gap: 6px;
+    max-width: calc(100% - 82px);
+  }
+
+  .socialLink {
+    min-height: 30px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
   }
 
   footer .socialBanner {
