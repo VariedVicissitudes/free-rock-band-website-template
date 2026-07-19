@@ -36,9 +36,9 @@ $(function () {
 // Script adresse Email
 // Listener pour chargement adresse mailto
 window.addEventListener("load", function () {
-  if (document.getElementById('insertMail')) {
-    let name = "contact" ; // Update yours informations here
-    let domain = "yourbandname.com" ; // Update yours informations here
+    if (document.getElementById('insertMail')) {
+        let name = "Contact" ; // site email local-part (personalize as needed)
+        let domain = "Sipul.Band" ; // site email domain (personalize as needed)
     //let subject = "subject=Formulaire Tuco" ;
     let divMail = document.getElementById('insertMail');
     let newAhref = document.createElement('a');
@@ -89,7 +89,7 @@ $(function () {
         $phone.on('blur input', function () {
             const regexTelephone = /[0]{1}[1-7]{1}[0-9]{8}/;
             let telEntry = String($phone.val()).replace(/\s/g, '');
-            if (!telEntry.match(regexTelephone)) {
+            if (telEntry.length && !telEntry.match(regexTelephone)) {
                 $helpTel.text('Incorrect phone number').hide().show();
             } else {
                 $helpTel.slideUp(400);
