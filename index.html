@@ -21,7 +21,7 @@
     <link rel="canonical" href="https://Sipul.Band">
 
   </head>
-  <body>
+  <body id="top">
   <noscript>
     You must activate javascript to view this website !
   </noscript>
@@ -195,13 +195,17 @@
     <div class="separator animatableOpacity"></div>
 
     <div class="ss-music">
-      <p class="hardLight animatableY">Top Song</p>
-      <video class="animatableY" id="bandVideo" controls poster="img/Crimp Edit - Copy.jpg" preload="none">
-        <source src="videos/no end.mp4" type="video/mp4">
-        <source src="videos/SpazPiano.mp4" type="video/mp4">
-        <source src="videos/typewritin.mp4" type="video/mp4">
+      <p class="hardLight animatableY mediaPlayerLabel">Video Player</p>
+      <p class="mediaTrackTitle animatableY" id="bandVideoTitle">No End</p>
+      <video class="animatableY" id="bandVideo" controls poster="img/Crimp Edit - Copy.jpg" preload="metadata" src="videos/no end.mp4">
         Your browser does not support this video file format
       </video>
+      <div class="mediaPlaylist animatableY" aria-label="Sipul video playlist">
+        <button class="mediaPlaylistItem is-active" type="button" data-video-src="videos/no end.mp4" data-video-title="No End">No End</button>
+        <button class="mediaPlaylistItem" type="button" data-video-src="videos/SpazPiano.mp4" data-video-title="Spaz Piano">Spaz Piano</button>
+        <button class="mediaPlaylistItem" type="button" data-video-src="videos/typewritin.mp4" data-video-title="Typewritin">Typewritin</button>
+        <button class="mediaPlaylistItem" type="button" data-video-src="videos/Rock-Band-Concert.mp4" data-video-title="Rock Band Concert">Rock Band Concert</button>
+      </div>
     </div>
   </section>
 

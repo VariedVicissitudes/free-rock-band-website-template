@@ -50,7 +50,55 @@ window.addEventListener("load", function () {
 
 // Manage vidéo
 $(function () {
-    $('video').on('click', function (event) {
+    const $video = $('#bandVideo');
+    const $playlistItems = $('.mediaPlaylistItem');
+    const $videoTitle = $('#bandVideoTitle');
+
+    function setActivePlaylistItem(activeIndex) {
+        $playlistItems.removeClass('is-active').attr('aria-pressed', 'false');
+        $playlistItems.eq(activeIndex).addClass('is-active').attr('aria-pressed', 'true');
+    }
+
+    function loadPlaylistVideo(activeIndex, shouldAutoplay) {
+        const $activeItem = $playlistItems.eq(activeIndex);
+
+        if (!$video.length || !$activeItem.length) {
+            return;
+        }
+
+        const nextSource = $activeItem.data('video-src');
+        const nextTitle = $activeItem.data('video-title');
+
+        if ($video.attr('src') !== nextSource) {
+            $video.attr('src', nextSource);
+            $video[0].load();
+        }
+
+        $videoTitle.text(nextTitle);
+        setActivePlaylistItem(activeIndex);
+
+        if (shouldAutoplay) {
+            $video[0].play().catch(function () {});
+        }
+    }
+
+    if ($playlistItems.length) {
+        $playlistItems.each(function (index) {
+            $(this).attr('aria-pressed', index === 0 ? 'true' : 'false');
+        });
+
+        $playlistItems.on('click', function () {
+            loadPlaylistVideo($playlistItems.index(this), true);
+        });
+
+        $video.on('ended', function () {
+            const currentIndex = $playlistItems.index($('.mediaPlaylistItem.is-active'));
+            const nextIndex = (currentIndex + 1) % $playlistItems.length;
+            loadPlaylistVideo(nextIndex, true);
+        });
+    }
+
+    $video.on('click', function (event) {
         event.preventDefault();
         const video = event.currentTarget;
 
@@ -297,17 +345,6 @@ $(function () {
   }
 })
 
-// resize reload
-$(function () {
-  let initialWidth = $(window).innerWidth();
-  $(window).on('resize', function () {
-    let newWidth = $(window).innerWidth();
-    if (initialWidth != newWidth) {
-      document.location.reload(true);
-    }
-  })
-})
-
 // Manage scroll up button
 $(function () {
     const $upArrow = $('#upArrow');
@@ -327,25 +364,9 @@ $(function () {
     });
 });
 
-// Delete scroll tag on scroll down
-$(function () {
-    $(window).on('scroll', function () {
-        let topPage = $(window).scrollTop();
-        if (topPage >= 150) {
-          $('#scrollDown').hide();
-        } else {
-          $('#scrollDown').show();
-        }
-    })
-})
-// Manage tag scroll down
-$(function () {
-    $('#scrollDown').on('click', function() {
-      window.location.href = "#nextShow";
-    });
-})
-
 // Locations
 $(function () {
-    $(".card").on('click', () => {window.location.href = "https://www.instagram.com/"});
+        $(".card").on('click', function () {
+                window.open("https://www.instagram.com/sipul_band/", "_blank", "noopener");
+        });
 })
