@@ -704,8 +704,8 @@ footer img {
 .footerBaner .bandBanner {
   margin: 0 30px;
   width: auto;
-  height: 95px;
-  max-width: 140px;
+  height: 190px;
+  max-width: 320px;
   object-fit: cover;
   cursor: default;
 }
