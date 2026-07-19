@@ -348,9 +348,11 @@ p.miniPara {
   width: 80%;
 }
 .imgContent .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   cursor: pointer;
 }
 .imgContent .card p {
@@ -369,11 +371,10 @@ p.miniPara {
   justify-content: center;
   align-items: center;
   border-radius: 15px;
-  top: 0;
-  left: 0;
-  margin: 15px auto;
-  width: 100%;
-  max-width: 250px;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
   height: 250px;
   opacity: 0;
   background-color: rgba(244, 89, 30, 0.7);
@@ -702,8 +703,10 @@ footer img {
 }
 .footerBaner .bandBanner {
   margin: 0 30px;
-  width: 100%;
-  max-width: 75px;
+  width: auto;
+  height: 95px;
+  max-width: 140px;
+  object-fit: cover;
   cursor: default;
 }
 
