@@ -150,7 +150,7 @@ $(function () {
         const $form = $(this);
 
         if ($('#checkRobot').val() == 7) {
-            $.post('../datas/sendFormContact.php', {
+            $.post('./datas/sendFormContact.php', {
                 nom: nom,
                 telephone: telephone,
                 mail: mail,
@@ -231,7 +231,7 @@ $(function () {
         const $form = $(this);
 
         if ($('#checkRobotNews').val() == 7) {
-            $.post('../datas/sendFormSubscription.php', {
+            $.post('./datas/sendFormSubscription.php', {
                 mail: mail,
                 checkRobot: checkRobot
             }, function (data) {
@@ -291,7 +291,9 @@ $(function () {
 //Lazyload
 $(function () {
   if (!window.location.pathname.match("mentions")) {
-    lazyload();
+        if (typeof lazyload === 'function') {
+            lazyload();
+        }
   }
 })
 
