@@ -1,44 +1,29 @@
 // Toggle class menu
+function setMenuState(isOpen) {
+    $('.menu').toggleClass('active', isOpen);
+    $('.ss-menu1').toggleClass('visible1', isOpen);
+    $('.ss-menu2').toggleClass('visible2', isOpen);
+    $('.ss-menu3').toggleClass('visible3', isOpen);
+    $('.ss-menu4').toggleClass('visible4', isOpen);
+    $('.ss-menu5').toggleClass('visible5', isOpen);
+}
+
 $(function () {
-    $('.menu').on('click', function () {
-        $(this).toggleClass('active');
-        if ($(this).hasClass('active')) {
-            $('.ss-menu1').addClass('visible1');
-            $('.ss-menu2').addClass('visible2');
-            $('.ss-menu3').addClass('visible3');
-            $('.ss-menu4').addClass('visible4');
-            $('.ss-menu5').addClass('visible5');
-        } else {
-            $('.ss-menu1').removeClass('visible1');
-            $('.ss-menu2').removeClass('visible2');
-            $('.ss-menu3').removeClass('visible3');
-            $('.ss-menu4').removeClass('visible4');
-            $('.ss-menu5').removeClass('visible5');
-        }
-    })
-})
-$(function () {
+    $('.menu').on('click', function (event) {
+        event.preventDefault();
+        setMenuState(!$('.menu').hasClass('active'));
+    });
+
     $('.ss-menu').on('click', function () {
-      $('.menu').removeClass('active');
-      $('.ss-menu1').removeClass('visible1');
-      $('.ss-menu2').removeClass('visible2');
-      $('.ss-menu3').removeClass('visible3');
-      $('.ss-menu4').removeClass('visible4');
-      $('.ss-menu5').removeClass('visible5');
-    })
-})
-$(function () {
+        setMenuState(false);
+    });
+
     $(window).on('scroll', function () {
         if ($('.menu').hasClass('active')) {
-          $('.menu').removeClass('active');
-          $('.ss-menu1').removeClass('visible1');
-          $('.ss-menu2').removeClass('visible2');
-          $('.ss-menu3').removeClass('visible3');
-          $('.ss-menu4').removeClass('visible4');
-          $('.ss-menu5').removeClass('visible5');
+            setMenuState(false);
         }
-    })
-})
+    });
+});
 
 // Parallax effect and gsap
 $(function () {
@@ -65,164 +50,212 @@ window.addEventListener("load", function () {
 
 // Manage vidéo
 $(function () {
-    $('video').on('click', function(event) {
-      event.preventDefault();
-      document.getElementById('tucoVideo').play();
+    $('video').on('click', function (event) {
+        event.preventDefault();
+        const video = event.currentTarget;
+
+        if (video.paused) {
+            video.play().catch(function () {});
+        } else {
+            video.pause();
+        }
     });
-})
+});
 
 // Manage form
 $(function () {
-    // Name
-      $('#nom').on('blur input', function () {
-        if ($('#nom').val().length >= 50) {
-          $('#helpNom').text('50 characters max').hide().show();
-        } else {
-          $('#helpNom').slideUp(400);
-        }
-      })
-      // Phone
-        $('#telephone').on('blur input', function () {
-            let regexTelephone = /[0]{1}[1-7]{1}[0-9]{8}/;
-            let telEntry = String(document.getElementById('telephone').value);
-            for (var i = 0; i < telEntry.length; i++) {
-              telEntry = telEntry.replace(" ", "");
-            }
-            if (!telEntry.match(regexTelephone)) {
-                $('#helpTel').text('Incorrect phone number').hide().show();
-            } else {
-                $('#helpTel').slideUp(400);
-            }
-        })
+    const $name = $('#nom');
+    const $phone = $('#telephone');
+    const $mail = $('#mail');
+    const $message = $('#message');
+    const $checkRobot = $('#checkRobot');
+    const $helpNom = $('#helpNom');
+    const $helpTel = $('#helpTel');
+    const $helpMail = $('#helpMail');
+    const $helpRobot = $('#helpRobot');
+    const $helpMessage = $('#helpMessage');
 
-    // Email
-        $('#mail').on('blur input', function () {
-          let regexMail = /^([a-z0-9_-]+\.)*[a-z0-9_-]+@[a-z0-9_-]+(\.[a-z0-9_-]+)*\.[a-z]{2,6}$/;
-          let mailEntry = $('input#mail').val();
-          if (!mailEntry.match(regexMail)) {
-            $('#helpMail').text('Incorrect email address').hide().show();
-          } else {
-            $('#helpMail').slideUp(400);
-          }
-        })
-    // Check Robot
-        $('#checkRobot').on('blur input', function () {
-            if ($('#checkRobot').val() != 7) {
-              $('#helpRobot').text('Incorrect result of the operation').hide().show();
+    if ($name.length) {
+        $name.on('blur input', function () {
+            if ($name.val().length >= 50) {
+                $helpNom.text('50 characters max').hide().show();
             } else {
-              $('#helpRobot').slideUp(400);
+                $helpNom.slideUp(400);
             }
-        })
-    // Message
-        $('#message').on('blur input', function () {
-          if ($('#message').val().length >= 3000) {
-              $('#helpMessage').text('Your message must not exceed 3000 characters').hide().slideDown(400);
-          } else {
-            $('#helpMessage').slideUp(400);
-          }
-        })
-  })
+        });
+    }
+
+    if ($phone.length) {
+        $phone.on('blur input', function () {
+            const regexTelephone = /[0]{1}[1-7]{1}[0-9]{8}/;
+            let telEntry = String($phone.val()).replace(/\s/g, '');
+            if (!telEntry.match(regexTelephone)) {
+                $helpTel.text('Incorrect phone number').hide().show();
+            } else {
+                $helpTel.slideUp(400);
+            }
+        });
+    }
+
+    if ($mail.length) {
+        $mail.on('blur input', function () {
+            const regexMail = /^([a-z0-9_-]+\.)*[a-z0-9_-]+@[a-z0-9_-]+(\.[a-z0-9_-]+)*\.[a-z]{2,6}$/;
+            const mailEntry = $mail.val();
+            if (!mailEntry.match(regexMail)) {
+                $helpMail.text('Incorrect email address').hide().show();
+            } else {
+                $helpMail.slideUp(400);
+            }
+        });
+    }
+
+    if ($checkRobot.length) {
+        $checkRobot.on('blur input', function () {
+            if ($checkRobot.val() != 7) {
+                $helpRobot.text('Incorrect result of the operation').hide().show();
+            } else {
+                $helpRobot.slideUp(400);
+            }
+        });
+    }
+
+    if ($message.length && $helpMessage.length) {
+        $message.on('blur input', function () {
+            if ($message.val().length >= 3000) {
+                $helpMessage.text('Your message must not exceed 3000 characters').hide().slideDown(400);
+            } else {
+                $helpMessage.slideUp(400);
+            }
+        });
+    }
+});
 
 // Contact form
 $(function () {
-      $('.contactForm').on('submit', function (e) {
-          e.preventDefault();
-          let nom = $('#nom').val();
-          let telephone = $('#telephone').val();
-          let mail = $('#mail').val();
-          let message = $('#message').val();
-          let newsletter = $('input[name="newsletter"]:checked').val();
-          let checkRobot = $('#checkRobot').val();
-          if ($('#checkRobot').val() == 7) {
-              $.post('../datas/sendFormContact.php',
-                      {nom: nom,
-                        telephone: telephone,
-                        mail: mail,
-                        message: message,
-                        newsletter: newsletter,
-                        checkRobot: checkRobot },
-                        function(data, textStatus, xhr) {
-                            $('form').fadeOut(400, function() {
-                                $('#retourFormulaire').css({"padding": "10px",
-                                                            "margin-top": "160px",
-                                                            "margin-bottom": "160px",
-                                                            "margin-left": "auto",
-                                                            "margin-right": "auto",
-                                                            "color": "white",
-                                                            "font-size": "1rem",
-                                                            "text-align": "center"});
-                                $('#retourFormulaire').html(data);
-                            });
-                            $('#nom').val('');
-                            $('#telephone').val('');
-                            $('#mail').val('');
-                            $('#message').val('');
-                            $('#checkRobot').val('');
-                          });
-            } else {
-                alert('Incorrect anti robot check result !');
-            }
+    const $contactForm = $('.contactForm');
 
-      })
-})
+    if (!$contactForm.length) {
+        return;
+    }
+
+    $contactForm.on('submit', function (e) {
+        e.preventDefault();
+
+        const nom = $('#nom').val();
+        const telephone = $('#telephone').val();
+        const mail = $('#mail').val();
+        const message = $('#message').val();
+        const newsletter = $('input[name="newsletter"]:checked').val();
+        const checkRobot = $('#checkRobot').val();
+        const $form = $(this);
+
+        if ($('#checkRobot').val() == 7) {
+            $.post('../datas/sendFormContact.php', {
+                nom: nom,
+                telephone: telephone,
+                mail: mail,
+                message: message,
+                newsletter: newsletter,
+                checkRobot: checkRobot
+            }, function (data) {
+                $form.fadeOut(400, function () {
+                    $('#retourFormulaire').css({
+                        padding: '10px',
+                        'margin-top': '160px',
+                        'margin-bottom': '160px',
+                        'margin-left': 'auto',
+                        'margin-right': 'auto',
+                        color: 'white',
+                        'font-size': '1rem',
+                        'text-align': 'center'
+                    });
+                    $('#retourFormulaire').html(data);
+                });
+                $('#nom').val('');
+                $('#telephone').val('');
+                $('#mail').val('');
+                $('#message').val('');
+                $('#checkRobot').val('');
+            });
+        } else {
+            alert('Incorrect anti robot check result !');
+        }
+    });
+});
 
 // Form newsletter input blur
 $(function () {
-  let regexMail = /^([a-z0-9_-]+\.)*[a-z0-9_-]+@[a-z0-9_-]+(\.[a-z0-9_-]+)*\.[a-z]{2,6}$/;
-    $('#emailNews').on('blur input', function(event) {
-        //event.preventDefault();
-        let mailEntry = $('#emailNews').val();
-        if (!mailEntry.match(regexMail)) {
-          $('#helpMailNews').text('Incorrect email address').hide().show();
-          $('#hideNews').hide();
-        } else {
-          $('#helpMailNews').slideUp(100, function () {
-            // Apparition checkRobotNews
-            $('#hideNews').fadeIn();
-          });
-        }
-    });
-    $('#checkRobotNews').on('blur input', function(event) {
-        if ($('#checkRobotNews').val() != 7) {
-          $('#helpMailNews').text('Incorrect result').hide().show();
-        } else {
-          $('#helpMailNews').slideUp(100, function () {
-          });
-        }
-    });
-})
+    const regexMail = /^([a-z0-9_-]+\.)*[a-z0-9_-]+@[a-z0-9_-]+(\.[a-z0-9_-]+)*\.[a-z]{2,6}$/;
+    const $emailNews = $('#emailNews');
+    const $checkRobotNews = $('#checkRobotNews');
+    const $helpMailNews = $('#helpMailNews');
+    const $hideNews = $('#hideNews');
+
+    if ($emailNews.length) {
+        $emailNews.on('blur input', function () {
+            const mailEntry = $emailNews.val();
+            if (!mailEntry.match(regexMail)) {
+                $helpMailNews.text('Incorrect email address').hide().show();
+                $hideNews.hide();
+            } else {
+                $helpMailNews.slideUp(100, function () {
+                    $hideNews.fadeIn();
+                });
+            }
+        });
+    }
+
+    if ($checkRobotNews.length) {
+        $checkRobotNews.on('blur input', function () {
+            if ($checkRobotNews.val() != 7) {
+                $helpMailNews.text('Incorrect result').hide().show();
+            } else {
+                $helpMailNews.slideUp(100);
+            }
+        });
+    }
+});
 
 // Form newsletter ajax send
 $(function () {
-      $('.newsletterForm').on('submit', function (e) {
-          e.preventDefault();
-          let mail = $('#emailNews').val();
-          let checkRobot = $('#checkRobotNews').val();
-          if ($('#checkRobotNews').val() == 7 ) {
-              $.post('../datas/sendFormSubscription.php',
-                      { mail: mail,
-                        checkRobot: checkRobot },
-                        function(data, textStatus, xhr) {
-                            $('.newsletterForm').fadeOut(400, function() {
-                                $('#retourNewsFormulaire').css({"padding": "10px",
-                                                            "margin-top": "60px",
-                                                            "margin-bottom": "60px",
-                                                            "margin-left": "auto",
-                                                            "margin-right": "auto",
-                                                            "color": "white",
-                                                            "font-size": "1rem",
-                                                            "text-align": "center"});
-                                $('#retourNewsFormulaire').html(data);
-                            });
-                            $('#emailNews').val('');
-                            $('#checkRobotNews').val('');
-                          });
-            } else {
-                alert('Incorrect anti robot check result !');
-            }
+    const $newsletterForm = $('.newsletterForm');
 
-      })
-})
+    if (!$newsletterForm.length) {
+        return;
+    }
+
+    $newsletterForm.on('submit', function (e) {
+        e.preventDefault();
+        const mail = $('#emailNews').val();
+        const checkRobot = $('#checkRobotNews').val();
+        const $form = $(this);
+
+        if ($('#checkRobotNews').val() == 7) {
+            $.post('../datas/sendFormSubscription.php', {
+                mail: mail,
+                checkRobot: checkRobot
+            }, function (data) {
+                $form.fadeOut(400, function () {
+                    $('#retourNewsFormulaire').css({
+                        padding: '10px',
+                        'margin-top': '60px',
+                        'margin-bottom': '60px',
+                        'margin-left': 'auto',
+                        'margin-right': 'auto',
+                        color: 'white',
+                        'font-size': '1rem',
+                        'text-align': 'center'
+                    });
+                    $('#retourNewsFormulaire').html(data);
+                });
+                $('#emailNews').val('');
+                $('#checkRobotNews').val('');
+            });
+        } else {
+            alert('Incorrect anti robot check result !');
+        }
+    });
+});
 
 // Animations on scroll
 $(function () {
@@ -275,23 +308,22 @@ $(function () {
 
 // Manage scroll up button
 $(function () {
-    let ecran = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
-      $(window).on('scroll', function () {
-        let scrollNow = $(window).scrollTop();
-        $(window).on('scroll', function functionName() {
-          if (scrollNow > 600 && scrollNow > $(window).scrollTop()) {
-            if ($('#upArrow').is(":hidden")) {
-              $('#upArrow').show();
-            }
-          } else {
-            $('#upArrow').hide();
-          }
-        })
-        $('#upArrow').on('click', function () {
-            $(window).scrollTop(0);
-        })
-      })
-})
+    const $upArrow = $('#upArrow');
+
+    if (!$upArrow.length) {
+        return;
+    }
+
+    $(window).on('scroll', function () {
+        const scrollNow = $(window).scrollTop();
+        $upArrow.toggle(scrollNow > 600);
+    });
+
+    $upArrow.on('click', function (event) {
+        event.preventDefault();
+        $('html, body').stop().animate({ scrollTop: 0 }, 400);
+    });
+});
 
 // Delete scroll tag on scroll down
 $(function () {
