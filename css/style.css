@@ -627,10 +627,28 @@ footer .socialBanner {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+footer .footerSocialLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  background-color: rgba(26, 27, 29, 0.18);
+  transition: all ease-in-out 250ms;
+}
+footer .footerSocialLink:hover {
+  transform: translateY(-2px);
+  background-color: rgba(26, 27, 29, 0.34);
 }
 footer img {
   max-width: 24px;
-  margin: 0 2px 0 2px;
+  max-height: 24px;
+  margin: 0;
   cursor: pointer;
 }
 
@@ -758,7 +776,12 @@ button[name=backSite] {
   }
 
   footer .socialBanner {
-    display: none;
+    gap: 8px;
+  }
+
+  footer .footerSocialLink {
+    width: 36px;
+    height: 36px;
   }
 
   section {
