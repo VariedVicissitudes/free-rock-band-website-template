@@ -87,9 +87,9 @@ $(function () {
 
     if ($phone.length) {
         $phone.on('blur input', function () {
-            const regexTelephone = /[0]{1}[1-7]{1}[0-9]{8}/;
-            let telEntry = String($phone.val()).replace(/\s/g, '');
-            if (telEntry.length && !telEntry.match(regexTelephone)) {
+            const regexTelephone = /^[+]?([0-9\s().-]){7,}$/;
+            let telEntry = String($phone.val()).trim();
+            if (telEntry.length && !regexTelephone.test(telEntry)) {
                 $helpTel.text('Incorrect phone number').hide().show();
             } else {
                 $helpTel.slideUp(400);
